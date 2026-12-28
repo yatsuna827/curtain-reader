@@ -1,6 +1,7 @@
+import { wrap } from 'comlink';
 import { useEffect, useRef, useState, type DragEvent } from 'react';
 import { COLUMNS, CROP, LEFT, RIGHT, TOP, type Image } from './noise.ts';
-import type { Response } from './worker.ts';
+import type { Read } from './worker.ts';
 
 type State =
   | { kind: 'idle' }
@@ -12,26 +13,25 @@ export const App = () => {
   const [state, setState] = useState<State>({ kind: 'idle' });
   const worker = useRef<Worker>(null);
 
-  const handleOpen = (file: File) => {
+  const handleOpen = async (file: File) => {
     worker.current?.terminate();
     const w = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
     worker.current = w;
 
     setState({ kind: 'working' });
-    w.onmessage = ({ data }: MessageEvent<Response>) => {
-      const nextState: State = data.ok
-        ? {
-            kind: 'done',
-            noise: data.result.noise,
-            uncertain: data.result.uncertain,
-            crop: toImageData(data.result.crop),
-          }
-        : { kind: 'error', message: data.message };
-      setState(nextState);
+    try {
+      const { noise, uncertain, crop } = await Promise.race([
+        wrap<Read>(w)(file),
+        new Promise<never>((_, reject) => {
+          w.onerror = (e) => reject(new Error(e.message || '処理中にエラーが起きました'));
+        }),
+      ]);
+      setState({ kind: 'done', noise, uncertain, crop: toImageData(crop) });
+    } catch (e) {
+      setState({ kind: 'error', message: e instanceof Error ? e.message : String(e) });
+    } finally {
       w.terminate();
-    };
-    w.onerror = (e) => setState({ kind: 'error', message: e.message || '処理中にエラーが起きました' });
-    w.postMessage(file);
+    }
   };
 
   const handleToggle = (r: number, c: number) => {

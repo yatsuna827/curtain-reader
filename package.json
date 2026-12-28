@@ -12,6 +12,7 @@
     "test": "moon -C wasm test --release && moon -C wasm test photos --release --target wasm"
   },
   "dependencies": {
+    "comlink": "4.4.2",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

@@ -1,7 +1,6 @@
+import { expose } from 'comlink';
 import wasmUrl from '../wasm/_build/wasm-gc/release/build/curtain-noise.wasm?url';
 import { createExtractor, type Image, type Result } from './noise.ts';
-
-export type Response = { ok: true; result: Result } | { ok: false; message: string };
 
 const extractor = fetch(wasmUrl)
   .then((r) => {
@@ -32,16 +31,10 @@ const decode = async (file: Blob): Promise<Image> => {
   return { width, height, data };
 };
 
-self.onmessage = async ({ data: file }: MessageEvent<Blob>) => {
-  let response: Response;
-  try {
-    const photo = await decode(file);
-    response = { ok: true, result: (await extractor)(photo) };
-  } catch (e) {
-    response = {
-      ok: false,
-      message: e instanceof Error ? e.message : String(e),
-    };
-  }
-  self.postMessage(response);
+const read = async (file: Blob): Promise<Result> => {
+  const photo = await decode(file);
+  return (await extractor)(photo);
 };
+export type Read = typeof read;
+
+expose(read);

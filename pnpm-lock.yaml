@@ -185,6 +185,9 @@ importers:
 
   .:
     dependencies:
+      comlink:
+        specifier: 4.4.2
+        version: 4.4.2
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -957,6 +960,9 @@ packages:
       oxc-transform-react:
         optional: true
 
+  comlink@4.4.2:
+    resolution: {integrity: sha512-OxGdvBmJuNKSCMO4NTl1L47VRp6xn2wG4F/2hYzB6tiCb709otOxtEYCSvK80PtjODfXXZu8ds+Nw5kVCjqd2g==}
+
   csstype@3.2.4:
     resolution: {integrity: sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==}
 
@@ -1596,6 +1602,8 @@ snapshots:
       vite: 8.4.6(jiti@2.7.0)
     optionalDependencies:
       oxc-transform-react: 0.164.0
+
+  comlink@4.4.2: {}
 
   csstype@3.2.4: {}
 
