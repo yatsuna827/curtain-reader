@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "format": "oxfmt",
     "lint": "oxlint",
-    "test": "moon -C wasm test --release && moon -C wasm test photos --release --target wasm"
+    "test": "node --test test/*.test.ts && moon -C wasm test --release && moon -C wasm test photos --release --target wasm"
   },
   "dependencies": {
     "comlink": "4.4.2",

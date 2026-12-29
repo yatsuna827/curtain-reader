@@ -1,6 +1,8 @@
 import { wrap } from 'comlink';
-import { useEffect, useRef, useState, type DragEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { COLUMNS, CROP, LEFT, RIGHT, TOP, type Image } from './noise.ts';
+import { SidFinder } from './SidFinder.tsx';
+import { SidPanel } from './SidPanel.tsx';
 import type { Read } from './worker.ts';
 
 type State =
@@ -44,19 +46,20 @@ export const App = () => {
   };
 
   return (
-    <main
-      className="mx-auto flex min-h-screen max-w-3xl flex-col gap-4 p-4"
-      onDragOver={(e) => e.preventDefault()}
-      onDrop={(e) => e.preventDefault()}
-    >
-      <h1 className="text-2xl font-bold">カーテンリーダー</h1>
+    <div className="min-h-screen" onDragOver={(e) => e.preventDefault()} onDrop={(e) => e.preventDefault()}>
+      <main className="mx-auto flex w-full max-w-3xl min-w-0 flex-col gap-4 p-4">
+        <h1 className="text-2xl font-bold">カーテンリーダー</h1>
 
-      <DropZone onOpen={handleOpen} />
+        <DropZone onOpen={handleOpen} />
 
-      {state.kind === 'working' && <WorkingMessage />}
-      {state.kind === 'error' && <ErrorMessage error={state} />}
-      {state.kind === 'done' && <Editor state={state} onToggle={handleToggle} />}
-    </main>
+        {state.kind === 'working' && <WorkingMessage />}
+        {state.kind === 'error' && <ErrorMessage error={state} />}
+        {state.kind === 'done' && <Editor state={state} onToggle={handleToggle} />}
+
+        <SidPanel noise={state.kind === 'done' ? state.noise : null} />
+      </main>
+      <SidFinder />
+    </div>
   );
 };
 
@@ -73,7 +76,7 @@ const DropZone: React.FC<DropZoneProps> = ({ onOpen }) => {
     e.target.value = '';
   };
 
-  const handleDrop = (e: DragEvent) => {
+  const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
     onOpen(e.dataTransfer.files[0]);
   };
