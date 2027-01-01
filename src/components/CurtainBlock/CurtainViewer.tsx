@@ -1,13 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
-import { COLUMNS, CROP, encode, LEFT, RIGHT, TOP, type Curtain } from '../../logic/noise.ts';
+import { useEffect, useRef } from 'react';
+
+import { COLUMNS, CROP, encode, LEFT, RIGHT, TOP, type Curtain } from '#/logic/noise';
 
 type Props = {
+  overlay: boolean;
   curtain: Curtain;
   crop: ImageData;
 };
-export const CurtainViewer: React.FC<Props> = ({ curtain: { noise, uncertain }, crop }) => {
-  const [overlay, setOverlay] = useState(true);
-
+export const CurtainViewer: React.FC<Props> = ({ overlay, curtain: { noise, uncertain }, crop }) => {
   // FIXME: useEffectをcomputedのように使っている…！！！！！！！
   const canvasRef = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -44,18 +44,11 @@ export const CurtainViewer: React.FC<Props> = ({ curtain: { noise, uncertain }, 
       <canvas
         ref={canvasRef}
         className="h-78 w-auto sm:h-84"
+        aria-label="補正した窓の写真"
+        role="img"
         width={crop.width}
         height={crop.height}
-        role="img"
-        aria-label="補正した窓の写真"
       />
-      <figcaption>
-        {/* これはキャプションではなくないか？？？ */}
-        <label className="select-none cursor-pointer">
-          <input className="mr-1" type="checkbox" checked={overlay} onChange={(e) => setOverlay(e.target.checked)} />
-          重ねて表示
-        </label>
-      </figcaption>
     </figure>
   );
 };

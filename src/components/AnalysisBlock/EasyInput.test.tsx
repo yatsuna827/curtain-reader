@@ -1,8 +1,10 @@
 import { expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page } from 'vitest/browser';
-import { GOLBAT, openDialog, paste, submit } from '../../../test/helpers.ts';
-import { EasyInput } from './EasyInput.tsx';
+
+import { GOLBAT, openDialog, paste, submit } from '#test/helpers';
+
+import { EasyInput } from './EasyInput';
 
 test('読めない行は知らせて渡さず、直して反映すると渡して閉じる', async () => {
   const onSubmit = vi.fn();

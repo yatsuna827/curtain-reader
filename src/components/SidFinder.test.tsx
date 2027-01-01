@@ -1,7 +1,8 @@
 import { expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page } from 'vitest/browser';
-import { SidFinder } from './SidFinder.tsx';
+
+import { SidFinder } from './SidFinder';
 
 const renderFinder = async (codes: string[]) => {
   const onAdd = vi.fn<(code: string) => void>();

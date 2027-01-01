@@ -1,4 +1,6 @@
-import { decode, type Curtain } from '../../logic/noise';
+import { cn } from 'cn';
+
+import { decode, type Curtain } from '#/logic/noise';
 
 type NoisePanelProps = {
   curtain: Curtain;
@@ -19,7 +21,10 @@ export const NoisePanel: React.FC<NoisePanelProps> = ({ curtain: { noise, uncert
               type="button"
               aria-pressed={black}
               aria-label={`${r + 1}行${c + 1}列 ${black ? '黒' : '透明'}${u ? ' 要確認' : ''}`}
-              className={`cursor-pointer bg-white focus-visible:z-10 focus-visible:outline-3 focus-visible:outline-black aria-pressed:bg-orange-700 ${u ? 'inset-ring-3 inset-ring-yellow-400' : ''}`}
+              className={cn(
+                'cursor-pointer bg-white focus-visible:z-10 focus-visible:outline-3 focus-visible:outline-black aria-pressed:bg-orange-700',
+                u && 'inset-ring-3 inset-ring-yellow-400',
+              )}
               onClick={() => onToggle(r, c)}
             />
           );

@@ -1,5 +1,6 @@
-import { table } from '../../logic/noise';
-import { sidCode, type Individual } from '../../logic/sid';
+import { Button } from '#/components/Button';
+import { table } from '#/logic/noise';
+import { sidCode, type Individual } from '#/logic/sid';
 
 type Props = {
   noise: Set<number>;
@@ -15,13 +16,9 @@ export const ResultBlock: React.FC<Props> = ({ noise, individual, onAddCode }) =
         <span className="select-none mr-1">コード</span>
         <output className="ml-2 font-mono text-xl">{code}</output>
       </div>
-      <button
-        type="button"
-        className="cursor-pointer rounded-sm border border-gray-500 px-3 py-1 hover:bg-gray-500/20"
-        onClick={() => onAddCode(code)}
-      >
+      <Button variant="primary" onClick={() => onAddCode(code)}>
         追加
-      </button>
+      </Button>
     </div>
   ) : (
     <p role="alert" className="text-red-700 dark:text-red-300">

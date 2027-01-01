@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { MOVES, SPECIES } from '../../logic/data.ts';
-import type { Individual } from '../../logic/sid.ts';
-import { isIv, isLevel, isPid, wildSubMoves } from '../../logic/wild.ts';
-import { EasyInput, type EasyInputValues } from './EasyInput.tsx';
+
+import { MOVES, SPECIES } from '#/logic/data';
+import type { Individual } from '#/logic/sid';
+import { isIv, isLevel, isPid, wildSubMoves } from '#/logic/wild';
+
+import { EasyInput, type EasyInputValues } from './EasyInput';
 import { IndividualForm, type IndividualInput } from './IndividualForm';
 import { ResultBlock } from './ResultBlock';
 

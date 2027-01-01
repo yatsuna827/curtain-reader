@@ -1,6 +1,6 @@
-import { ITEM_POCKETS, MOVES, SPECIES } from '../../logic/data.ts';
-import type { Ball, Gender, Version } from '../../logic/sid.ts';
-import { wildSubMoves } from '../../logic/wild.ts';
+import { ITEM_POCKETS, MOVES, SPECIES } from '#/logic/data';
+import type { Ball, Gender, Version } from '#/logic/sid';
+import { wildSubMoves } from '#/logic/wild';
 
 export type IndividualInput = {
   version: Version;

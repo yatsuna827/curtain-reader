@@ -69,6 +69,7 @@ describe('写真の読み取り', () => {
     drop(target, first);
     drop(target, second);
     await expectPattern(BLANK);
+    await expect.element(page.getByText('読み取り中…')).not.toBeInTheDocument();
     // 先の写真の結果が遅れて届いても上書きしない
     await new Promise((resolve) => setTimeout(resolve, 4000));
     expect(pattern()).toBe(BLANK);

@@ -12,7 +12,7 @@ export default defineConfig({
         extends: true,
         // テスト中に依存が見つかるとページが再読み込みされるので、先に列挙しておく
         optimizeDeps: {
-          include: ['comlink', 'react-dom/client'],
+          include: ['cn', 'comlink', 'react-dom/client'],
           exclude: ['vitest-browser-react/pure'],
         },
         test: {

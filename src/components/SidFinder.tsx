@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { candidateDigits, parseCode } from '../logic/sid.ts';
+
+import { Button } from '#/components/Button';
+import { candidateDigits, parseCode } from '#/logic/sid.ts';
 
 type Props = {
   codes: string[];
@@ -22,14 +24,9 @@ export const SidFinder: React.FC<Props> = ({ codes, onAdd, onRemove, open, onTog
           {codes.map((code) => (
             <li key={code} className="flex items-center justify-between gap-2">
               <span className="font-mono">{code}</span>
-              <button
-                type="button"
-                className="cursor-pointer rounded-sm border border-gray-500 px-2 text-sm hover:bg-gray-500/20"
-                aria-label={`${code}を削除`}
-                onClick={() => onRemove(code)}
-              >
+              <Button variant="danger" size="xs" aria-label={`${code}を削除`} onClick={() => onRemove(code)}>
                 削除
-              </button>
+              </Button>
             </li>
           ))}
         </ul>
@@ -75,12 +72,9 @@ const CodeForm: React.FC<CodeFormProps> = ({ onSubmit }) => {
             onChange={handleChange}
           />
         </label>
-        <button
-          type="submit"
-          className="h-8 cursor-pointer rounded-sm border border-gray-500 px-3 hover:bg-gray-500/20"
-        >
+        <Button type="submit" variant="primary" className="h-8 py-0">
           追加
-        </button>
+        </Button>
       </div>
       {failed && (
         <p role="alert" className="text-red-700 dark:text-red-300">

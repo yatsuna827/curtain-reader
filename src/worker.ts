@@ -1,6 +1,8 @@
 import { expose } from 'comlink';
+
+import { CROP, encode, type Image } from '#/logic/noise';
+
 import wasmUrl from '../wasm/_build/wasm-gc/release/build/curtain-noise.wasm?url';
-import { CROP, encode, type Image } from './logic/noise.ts';
 
 type Exports = {
   allocate(width: number, height: number): void;

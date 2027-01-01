@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 
+import { Button } from '#/components/Button';
+
 type Props = {
   onClick: () => string;
 };
@@ -25,12 +27,8 @@ export const CopyButton: React.FC<Props> = ({ onClick }) => {
   }, [copied]);
 
   return (
-    <button
-      type="button"
-      className="cursor-pointer rounded-sm border border-gray-500 px-3 py-1 text-sm hover:bg-gray-500/20"
-      onClick={handleCopy}
-    >
+    <Button size="sm" onClick={handleCopy}>
       {copied || 'テキストでコピー'}
-    </button>
+    </Button>
   );
 };

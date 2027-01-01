@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react';
-import { parseIndividual } from '../../logic/wild';
+
+import { Button } from '#/components/Button';
+import { parseIndividual } from '#/logic/wild';
 
 export type EasyInputValues = {
   species: string;
@@ -21,13 +23,9 @@ export const EasyInput: React.FC<Props> = ({ onSubmit }) => {
 
   return (
     <>
-      <button
-        type="button"
-        className="cursor-pointer self-end justify-self-end rounded-sm border border-gray-500 px-3 py-1 hover:bg-gray-500/20"
-        onClick={onOpen}
-      >
+      <Button className="self-end justify-self-end" onClick={onOpen}>
         3genSearchから入力
-      </button>
+      </Button>
       {renderDialog(<DialogContent onSubmit={handleSubmit} onCancel={onClose} />)}
     </>
   );
@@ -102,17 +100,11 @@ const DialogContent: React.FC<DialogContentProps> = ({ onSubmit, onCancel }) => 
         </p>
       )}
       <div className="flex justify-end gap-2">
-        <Button type="button" onClick={onCancel}>
-          キャンセル
+        <Button onClick={onCancel}>キャンセル</Button>
+        <Button type="submit" variant="primary">
+          反映
         </Button>
-        <Button type="submit">反映</Button>
       </div>
     </form>
-  );
-};
-
-const Button: React.FC<React.ComponentProps<'button'>> = (props) => {
-  return (
-    <button {...props} className="cursor-pointer rounded-sm border border-gray-500 px-3 py-1 hover:bg-gray-500/20" />
   );
 };

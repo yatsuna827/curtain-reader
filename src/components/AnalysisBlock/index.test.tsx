@@ -1,9 +1,11 @@
 import { expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page } from 'vitest/browser';
-import { GBP_CASE3, GOLBAT, GOLBAT_CODE, paste, toNoise } from '../../../test/helpers.ts';
-import { encode } from '../../logic/noise.ts';
-import { AnalysisBlock } from './index.tsx';
+
+import { encode } from '#/logic/noise.ts';
+import { GBP_CASE3, GOLBAT, GOLBAT_CODE, paste, toNoise } from '#test/helpers.ts';
+
+import { AnalysisBlock } from './index';
 
 const golbatNoise = toNoise(GBP_CASE3);
 golbatNoise.add(encode(10, 5));
