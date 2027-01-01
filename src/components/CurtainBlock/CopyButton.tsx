@@ -27,7 +27,7 @@ export const CopyButton: React.FC<Props> = ({ onClick }) => {
   return (
     <button
       type="button"
-      className="cursor-pointer rounded-sm border border-gray-500 px-3 py-1 hover:bg-gray-500/20"
+      className="cursor-pointer rounded-sm border border-gray-500 px-3 py-1 text-sm hover:bg-gray-500/20"
       onClick={handleCopy}
     >
       {copied || 'テキストでコピー'}

@@ -18,14 +18,13 @@ export const CurtainBlock: React.FC<Props> = ({ state: { curtain, crop }, onTogg
 
   return (
     <section>
-      {/* TODO: モバイルでもここだけ横スクロールにしたい、パネルは少し小さくする */}
-      <div className="flex flex-wrap gap-6">
-        <CurtainViewer crop={crop} curtain={curtain} />
-
-        <div className="grid gap-2">
+      <div className="flex gap-6 overflow-x-auto pb-2 *:shrink-0">
+        <div className="grid justify-items-start gap-2">
           <NoisePanel curtain={curtain} onToggle={onToggle} />
           <CopyButton onClick={handleCopy} />
         </div>
+
+        <CurtainViewer crop={crop} curtain={curtain} />
       </div>
     </section>
   );

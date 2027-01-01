@@ -40,10 +40,10 @@ export const CurtainViewer: React.FC<Props> = ({ curtain: { noise, uncertain }, 
   }, [crop, noise, uncertain, overlay]);
 
   return (
-    <figure className="max-w-full">
+    <figure>
       <canvas
         ref={canvasRef}
-        className="h-auto max-w-full"
+        className="h-78 w-auto sm:h-84"
         width={crop.width}
         height={crop.height}
         role="img"

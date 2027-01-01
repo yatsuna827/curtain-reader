@@ -135,7 +135,7 @@ export const IndividualForm: React.FC<Props> = ({ value, onChange }) => {
             <IvInput label="S" value={ivs.s} onChange={(s) => onChange({ ...value, ivs: { ...ivs, s } })} />
           </div>
         </fieldset>
-        <fieldset className="text-sm">
+        <fieldset className="col-start-2 row-span-2 row-start-1 text-sm">
           <legend className="mb-1">わざ</legend>
           <div className="flex flex-col gap-2">
             {/* わざ1は計算に使わないので常に「---」 */}
